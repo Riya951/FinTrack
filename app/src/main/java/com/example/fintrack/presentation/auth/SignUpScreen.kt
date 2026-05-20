@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.fintrack.R
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.Alignment
@@ -59,7 +60,8 @@ fun SignUpScreen(
             String,
             String
             ) -> Unit = { _, _ -> },
-    onSignInClick: () -> Unit = {}
+    onSignInClick: () -> Unit = {},
+    onBackClick: () -> Unit = {}
 ){
     var email by remember {
         mutableStateOf("")
@@ -80,6 +82,18 @@ fun SignUpScreen(
             .padding(20.dp),
         contentAlignment = Alignment.Center
     ){
+        IconButton(
+            onClick = onBackClick,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                tint = Color(0xFF123B4A)
+            )
+        }
         Card(
             modifier = Modifier
                 .fillMaxWidth()

@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -58,7 +59,8 @@ fun SignInScreen(
             String
             ) -> Unit = { _, _ -> },
 
-    onSignUpClick: () -> Unit = {}
+    onSignUpClick: () -> Unit = {},
+    onBackClick: () -> Unit = {}
 ) {
  var email by remember {
      mutableStateOf("")
@@ -79,6 +81,18 @@ fun SignInScreen(
 
         contentAlignment = Alignment.Center
     ) {
+        IconButton(
+            onClick = onBackClick,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                tint = Color(0xFF123B4A)
+            )
+        }
         Card(
             modifier = Modifier.fillMaxWidth()
                 .widthIn(max = 500.dp)

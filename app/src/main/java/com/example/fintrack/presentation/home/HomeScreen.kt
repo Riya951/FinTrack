@@ -3,6 +3,8 @@ package com.example.fintrack.presentation.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,10 +21,12 @@ fun HomeScreen(
     onGetStartedClick: () -> Unit = {},
     onSignInClick: () -> Unit = {}
 ){
+    val scrollState = rememberScrollState()
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .verticalScroll(scrollState)
     ) {
         HomeHeader(
             onSignInClick = onSignInClick,

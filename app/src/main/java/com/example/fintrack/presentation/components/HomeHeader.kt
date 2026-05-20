@@ -58,7 +58,7 @@ fun HomeHeader(
         ) {
             Icon(
                 painter = painterResource(
-                    id = R.drawable.ic_book_open
+                    id = R.drawable.ic_open_book
                 ),
                 contentDescription = null,
                 tint = Color(0xFF123B4A),

@@ -72,7 +72,7 @@ fun HeroSection(
         )
         Text(
             text =
-                "LoanBook is your personal ledger for money you lend. " +
+                "FinTrack is your personal ledger for money you lend. " +
                         "Track every rupee, interest, and due date - " +
                         "so nothing slips through the cracks.",
             color = Color(0xFF607D88),

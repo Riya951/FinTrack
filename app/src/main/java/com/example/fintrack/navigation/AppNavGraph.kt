@@ -18,21 +18,17 @@ fun AppNavGraph(
 ){
     NavHost(
         navController = navController,
-        startDestination = NavRoutes.SPLASH
+        startDestination = NavRoutes.HOME
     ) {
+        // Keeping Splash route temporarily to avoid breaking potential links, 
+        // but it's no longer the entry point.
         composable(
             route = NavRoutes.SPLASH
         ) {
             SplashScreen(
                 onNavigate = {
-                    navController.navigate(
-                        NavRoutes.HOME
-                    ) {
-                        popUpTo(
-                            NavRoutes.SPLASH
-                        ) {
-                            inclusive = true
-                        }
+                    navController.navigate(NavRoutes.HOME) {
+                        popUpTo(NavRoutes.SPLASH) { inclusive = true }
                     }
                 }
             )
@@ -66,6 +62,9 @@ fun AppNavGraph(
                     navController.navigate(
                         NavRoutes.DASHBOARD
                     )
+                },
+                onBackClick = {
+                    navController.navigateUp()
                 }
             )
         }
@@ -82,6 +81,9 @@ fun AppNavGraph(
                     navController.navigate(
                         NavRoutes.DASHBOARD
                     )
+                },
+                onBackClick = {
+                    navController.navigateUp()
                 }
             )
         }
