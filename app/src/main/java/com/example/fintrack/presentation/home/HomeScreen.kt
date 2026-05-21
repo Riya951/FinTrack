@@ -3,6 +3,7 @@ package com.example.fintrack.presentation.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -21,29 +22,39 @@ fun HomeScreen(
     onGetStartedClick: () -> Unit = {},
     onSignInClick: () -> Unit = {}
 ){
-    val scrollState = rememberScrollState()
-    Column(
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
-            .verticalScroll(scrollState)
-    ) {
-        HomeHeader(
-            onSignInClick = onSignInClick,
-            onGetStartedClick = onGetStartedClick
-        )
-        HorizontalDivider(
-            color = Color(0xFFEAEAEA)
-        )
-        HeroSection(
-            onGetStartedClick = onGetStartedClick,
-            onSignInClick = onSignInClick
-        )
-
-        FeaturesSection()
-        CTASection(
-            onGetStartedClick = onGetStartedClick
-        )
-        FooterSection()
+    )
+    {
+        item {
+            HomeHeader(
+                onSignInClick = onSignInClick,
+                onGetStartedClick = onGetStartedClick
+            )
+        }
+        item {
+            HorizontalDivider(
+                color = Color(0xFFEAEAEA)
+            )
+        }
+        item {
+            HeroSection(
+                onGetStartedClick = onGetStartedClick,
+                onSignInClick = onSignInClick
+            )
+        }
+        item {
+            FeaturesSection()
+        }
+        item {
+            CTASection(
+                onGetStartedClick = onGetStartedClick
+            )
+        }
+        item {
+            FooterSection()
+        }
     }
 }

@@ -10,13 +10,40 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun FeaturesSection(){
+fun FeaturesSection() {
+    val screenWidth = LocalConfiguration.current.screenWidthDp
+    val horizontalPadding = when {
+        screenWidth > 600 -> 40.dp
+        screenWidth < 600 -> 16.dp
+        else -> 24.dp
+    }
+    val features = remember {
+        listOf(
+            Triple(
+                Icons.Default.TrendingUp,
+                "Interest Calculator",
+                "Enter rate and period - FinTrack instantly shows the total amount to collect."
+            ),
+            Triple(
+                Icons.Default.Notifications,
+                "Due Date Alerts",
+                "Get notifications when repayment dates are approaching."
+            ),
+            Triple(
+                Icons.Default.Security,
+                "Private & Secure",
+                "Your loan records stay private and secure."
+            )
+        )
+    }
     Column {
         HorizontalDivider(
             color = Color(0xFFEAEAEA)
@@ -25,39 +52,23 @@ fun FeaturesSection(){
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = 24.dp,
+                    horizontal = horizontalPadding,
                     vertical = 48.dp
                 ),
             verticalArrangement = Arrangement.spacedBy(42.dp)
 
         ) {
-            FeatureItem(
-                icon = Icons.Default.TrendingUp,
-                title = "Interest Calculator",
-                description = "Enter rate and period - FinTrack instantly shows the total amount to collect."
-            )
-            FeatureItem(
-                icon = Icons.Default.Notifications,
-                title = "Due Date Alerts",
-                description = "Get notification when repayment dates are approaching."
-            )
-            FeatureItem(
-                icon = Icons.Default.Security,
-                title = "Private & Secure",
-                description =
-                    "Your loan records stay private and secure."
-            )
+            features.forEach { feature ->
+                FeatureItem(
+                    icon = feature.first,
+                    title = feature.second,
+                    description = feature.third
+                )
+            }
         }
 
         HorizontalDivider(
             color = Color(0xFFEAEAEA)
         )
-
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun FeaturesSectionPreview(){
-    FeaturesSection()
 }

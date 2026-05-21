@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -49,13 +51,13 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalConfiguration
 import com.example.fintrack.R.drawable.ic_google
 
 
 @Composable
 fun SignUpScreen(
     onGoogleClick: () -> Unit = {},
-
     onContinueClick: (
             String,
             String
@@ -72,21 +74,33 @@ fun SignUpScreen(
     var passwordVisible by remember {
         mutableStateOf(false)
     }
+    val screenWidth = LocalConfiguration.current.screenWidthDp
+    val cardWidth = when {
+        screenWidth < 300 -> 0.95f
+        screenWidth < 600 -> 0.85f
+        else -> 0.60f
+    }
+    val titleSize = when {
+        screenWidth < 360 -> 26.sp
+        screenWidth < 600 -> 32.sp
+        else -> 38.dp
+    }
+    val subtitleSize = when {
+        screenWidth < 360 -> 14.sp
+        else -> 16.sp
+    }
 
     Box(
         modifier = Modifier.
-    fillMaxSize()
-            .background(
-                Color(0xFFF8F8F8)
-            )
+             fillMaxSize()
+            .background(Color(0xFFF8F8F8))
             .padding(20.dp),
-        contentAlignment = Alignment.Center
     ){
         IconButton(
             onClick = onBackClick,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(top = 16.dp)
+                .statusBarsPadding()
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -96,27 +110,31 @@ fun SignUpScreen(
         }
         Card(
             modifier = Modifier
-                .fillMaxWidth()
+                .align(Alignment.Center)
+                .fillMaxWidth(cardWidth)
                 .widthIn(max = 500.dp)
+                .heightIn(max = 760.dp)
                 .shadow(
-                    elevation = 6.dp,
-                    shape = RoundedCornerShape(24.dp)
+                    elevation = 8.dp,
+                    shape = RoundedCornerShape(28.dp)
                 ),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(
                 containerColor = Color.White
             )
         ){
             Column(
                 modifier = Modifier
-                    .padding(24.dp)
-
+                    .padding(
+                        horizontal = 24.dp,
+                        vertical = 28.dp)
                     .verticalScroll(
                         rememberScrollState()
                     ),
                 horizontalAlignment =
                     Alignment.CenterHorizontally
             ){
+                
                 Spacer(
                     modifier = Modifier.height(20.dp)
                 )
@@ -129,7 +147,7 @@ fun SignUpScreen(
                     Box(contentAlignment = Alignment.Center){
                         Icon(
                             painter = painterResource(
-                                id = R.drawable.ic_book_open
+                                id = R.drawable.ic_open_book
                             ),
                             contentDescription = null,
                             tint = Color.White,

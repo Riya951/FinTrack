@@ -129,7 +129,7 @@ fun SignInScreen(
                     ){
                         Icon(
                             painter = painterResource(
-                                id = R.drawable.ic_book_open
+                                id = R.drawable.ic_open_book
                             ),
                             contentDescription = null,
                             tint = Color.White,

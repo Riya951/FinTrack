@@ -59,7 +59,7 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             Icon(
-                painter = painterResource(id = R.drawable.ic_book_open),
+                painter = painterResource(id = R.drawable.ic_open_book),
                 contentDescription = "App Logo",
                 modifier = Modifier
                     .size(120.dp)
